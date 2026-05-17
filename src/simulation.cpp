@@ -22,5 +22,12 @@ sim_out simulation(const config& cfg){
     results.default_float_signal_spectrum = spec_abs(fftshift(fft(results.default_float_signal)));
     results.default_freq_axis = freq(cfg.Fs, results.default_float_signal_spectrum.size());
 
+    // 2. Quantizate signal
+
+    // 2.1 Quantizate
+    results.quant_signal = quantizate(results.default_float_signal, cfg.bit_depth);
+    results.quant_spectrum = spec_abs(fftshift(fft(results.default_float_signal)));
+    results.quant_mse = quantization_mse(results.default_float_signal, results.quant_signal, cfg.bit_depth);
+
     return results;
 }

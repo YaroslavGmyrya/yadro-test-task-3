@@ -85,3 +85,28 @@ std::vector<float> spec_abs(const std::vector<std::complex<float>>& spectrum){
     return amps;
 }
 
+std::vector<int16_t> quantizate(const std::vector<float>& signal, const int& bit_depth){
+    std::vector<int16_t> result;
+    result.reserve(signal.size());
+
+    const int scale_value = pow(2, bit_depth-1) - 1;
+
+    for(const float& sample : signal){
+        result.push_back(std::round(sample * scale_value));
+    }
+
+    return result;
+}
+
+double quantization_mse(const std::vector<float>& reference, const std::vector<int16_t>& quant_signal, const int& bit_depth){
+    float mse = 0;
+
+    const int scale_value = pow(2, bit_depth-1) - 1;
+    
+    for(int i = 0; i < reference.size(); ++i){
+        mse += std::pow(reference[i] - quant_signal[i] / scale_value, 2);
+    }
+
+    return mse / reference.size();
+
+}

@@ -12,6 +12,9 @@ struct config
     int Fs;     // start sampling frequency
     float start_t;
     float end_t;
+
+    // quantization params
+    int bit_depth;
 };
 
 struct sim_out
@@ -21,6 +24,11 @@ struct sim_out
     std::vector<float> default_float_signal_spectrum;   // |S(f)| for float signal before interpolation
     std::vector<float> default_freq_axis;               // frequency axis for default Fs
 
+    std::vector<int16_t> quant_signal;
+    std::vector<float> quant_spectrum;
+    double quant_mse;
+
+
 };
 
 
@@ -28,6 +36,8 @@ std::vector<float> create_timeline(float start, float end, float dt);
 std::vector<float> gen_sin(const int& f, const std::vector<float>& timeline);
 std::vector<float> spec_abs(const std::vector<std::complex<float>>& spectrum);
 std::vector<float> freq(int Fs, int N);
+std::vector<int16_t> quantizate(const std::vector<float>& signal, const int& bit_depth);
+double quantization_mse(const std::vector<float>& reference, const std::vector<int16_t>& quant_signal, const int& bit_depth);
 
 sim_out simulation(const config& cfg);
 
